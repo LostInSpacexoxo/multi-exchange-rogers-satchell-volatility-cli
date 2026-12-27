@@ -33,12 +33,16 @@ export function candleWindow({ period = 20, interval = '1h', now = Date.now() }:
 }
 
 function contribution({ open, high, low, close }: Candle) {
-  if (![open, high, low, close].every(p => Number.isFinite(p) && p > 0) ||
-      high < Math.max(open, close) || low > Math.min(open, close)) {
+  if (
+    ![open, high, low, close].every((p) => Number.isFinite(p) && p > 0) ||
+    high < Math.max(open, close) ||
+    low > Math.min(open, close)
+  ) {
     throw new RangeError('Invalid OHLC prices');
   }
-  return Math.log(high / open) * Math.log(high / close) +
-    Math.log(low / open) * Math.log(low / close);
+  return (
+    Math.log(high / open) * Math.log(high / close) + Math.log(low / open) * Math.log(low / close)
+  );
 }
 
 /** Per-candle volatility as a fraction, over the most recent full window. */
@@ -51,8 +55,13 @@ export function rogersSatchell(candles: readonly Candle[], options: WindowOption
       throw new RangeError('Expected an aligned candle timestamp');
     }
     const prev = buckets.get(row.start);
-    if (prev && (prev.open !== row.open || prev.close !== row.close ||
-        prev.high !== row.high || prev.low !== row.low)) {
+    if (
+      prev &&
+      (prev.open !== row.open ||
+        prev.close !== row.close ||
+        prev.high !== row.high ||
+        prev.low !== row.low)
+    ) {
       throw new Error('Conflicting candles at ' + new Date(row.start).toISOString());
     }
     buckets.set(row.start, row);
