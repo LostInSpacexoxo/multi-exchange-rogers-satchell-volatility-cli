@@ -7,7 +7,7 @@ Provide a keyless ESM library and CLI to compare Rogers–Satchell volatility fo
 ## Decisions
 
 - Call the ten published Siebly REST clients directly. Use public spot candles and Hyperliquid perpetual candles. Show the actual market and quote for each venue.
-- Default to BTC, hourly UTC candles and a 20-candle rolling window. Use the square root of the mean of the per-candle log products. No prior close, recursive seed or annualization is needed.
+- Default to BTC, hourly UTC candles and a 20-candle rolling window. Support 1m, 5m, 15m and 1h with 1–200 candles in one request per market (plus SDK metadata requests). Use the square root of the mean of the per-candle log products. No prior close, recursive seed or annualization is needed.
 - Freeze a single cutoff before requests. Require the exact last closed bucket and contiguous history for every result. Sort, deduplicate identical rows and reject conflicts or gaps in the window. Keep failures visible and return a nonzero CLI status on partial results.
 - Ship compiled JavaScript, declarations, a command, MIT license and usage examples. Keep live access opt-in for tests.
 
